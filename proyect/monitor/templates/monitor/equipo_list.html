@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Equipos (CRUD)</title>
+    <style>
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        margin: 24px;
+      }
+      a {
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px 10px;
+        text-align: left;
+      }
+      th {
+        background: #f4f6f8;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .btn {
+        padding: 6px 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <h1>Equipos (CRUD)</h1>
+      <p>
+        <a class="btn" href="{% url 'equipo_create' %}">➕ Nuevo equipo</a>
+        <a class="btn" href="{% url 'lista_equipos' %}">🏠 Inicio</a>
+      </p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>N° Serie</th>
+          <th>Modelo</th>
+          <th>Dirección</th>
+          <th>Ciudad</th>
+          <th>Detalle</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in equipos %}
+        <tr>
+          <td>{{ e.numero_serie }}</td>
+          <td>{{ e.modelo }}</td>
+          <td>{{ e.direccion }}</td>
+          <td>{{ e.ciudad }}</td>
+          <td><a href="{% url 'detalle_equipo' e.id %}">Ver</a></td>
+          <td>
+            <a href="{% url 'equipo_update' e.id %}">Editar</a> |
+            <a href="{% url 'equipo_delete' e.id %}">Eliminar</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6">No hay equipos</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lecturas — {{ equipo.modelo }} ({{ equipo.numero_serie }})</title>
+    <style>
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        margin: 24px;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      a {
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px 10px;
+        text-align: left;
+      }
+      th {
+        background: #f4f6f8;
+      }
+      .btn {
+        padding: 6px 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <h1>Lecturas — {{ equipo.modelo }} ({{ equipo.numero_serie }})</h1>
+      <p>
+        <a class="btn" href="{% url 'lectura_create' equipo.id %}"
+          >➕ Nueva lectura</a
+        >
+        <a class="btn" href="{% url 'detalle_equipo' equipo.id %}"
+          >← Detalle del equipo</a
+        >
+        <a class="btn" href="{% url 'lista_equipos' %}">🏠 Inicio</a>
+      </p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Temp. entrada (°C)</th>
+          <th>Temp. trabajo (°C)</th>
+          <th>Corriente (A)</th>
+          <th>Fecha/Hora</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for l in lecturas %}
+        <tr>
+          <td>{{ l.temperatura_entrada }}</td>
+          <td>{{ l.temperatura_trabajo }}</td>
+          <td>{{ l.corriente_trabajo }}</td>
+          <td>{{ l.timestamp }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4">No hay lecturas para este equipo.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ equipo.modelo }} — {{ equipo.numero_serie }}</title>
+    <style>
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        margin: 24px;
+      }
+      a {
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      table {
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px 10px;
+        text-align: left;
+      }
+      th {
+        background: #f4f6f8;
+      }
+      .muted {
+        color: #777;
+        font-size: 0.95em;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a href="{% url 'lista_equipos' %}">← Volver</a></p>
+
+    <h1>{{ equipo.modelo }} — {{ equipo.numero_serie }}</h1>
+    <p class="muted">{{ equipo.ciudad }}, {{ equipo.direccion }}</p>
+
+    <h2>Últimas lecturas</h2>
+    {% if lecturas %}
+    <table>
+      <thead>
+        <tr>
+          <th>Temp. entrada (°C)</th>
+          <th>Temp. trabajo (°C)</th>
+          <th>Corriente (A)</th>
+          <th>Fecha/Hora</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for l in lecturas %}
+        <tr>
+          <td>{{ l.temperatura_entrada }}</td>
+          <td>{{ l.temperatura_trabajo }}</td>
+          <td>{{ l.corriente_trabajo }}</td>
+          <td>{{ l.timestamp }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">Aún no hay lecturas para este equipo.</p>
+    {% endif %}
+  </body>
+</html>
+
+<script>
+  const url = "{% url 'api_ultima_lectura' equipo.id %}";
+
+  async function refrescar() {
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      const data = await r.json();
+      if (data.ultima) {
+        const u = data.ultima;
+        // Busca celdas por posición en la primera fila (o puedes darles id si prefieres)
+        const fila = document.querySelector("tbody tr");
+        if (fila) {
+          fila.children[0].textContent = u.temperatura_entrada;
+          fila.children[1].textContent = u.temperatura_trabajo;
+          fila.children[2].textContent = u.corriente_trabajo;
+          fila.children[3].textContent = new Date(u.timestamp).toLocaleString();
+        }
+      }
+    } catch (e) {
+      console.error("Error refrescando:", e);
+    }
+  }
+
+  // Refresca cada 5 segundos
+  setInterval(refrescar, 5000);
+</script>

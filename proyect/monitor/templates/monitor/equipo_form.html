@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ accion }} equipo</title>
+    <style>
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        margin: 24px;
+        max-width: 720px;
+      }
+      form {
+        display: grid;
+        gap: 12px;
+      }
+      label {
+        font-weight: 600;
+      }
+      input {
+        padding: 8px 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+      }
+      .row {
+        display: grid;
+        gap: 6px;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      button,
+      .btn {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        background: #f6f6f6;
+        cursor: pointer;
+      }
+      a.btn {
+        text-decoration: none;
+        line-height: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>{{ accion }} equipo</h1>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="row">
+        <label>Número de serie</label>
+        {{ form.numero_serie }} {{ form.numero_serie.errors }}
+      </div>
+      <div class="row">
+        <label>Modelo</label>
+        {{ form.modelo }} {{ form.modelo.errors }}
+      </div>
+      <div class="row">
+        <label>Dirección</label>
+        {{ form.direccion }} {{ form.direccion.errors }}
+      </div>
+      <div class="row">
+        <label>Ciudad</label>
+        {{ form.ciudad }} {{ form.ciudad.errors }}
+      </div>
+
+      <div class="actions">
+        <button type="submit">Guardar</button>
+        <a class="btn" href="{% url 'equipo_list' %}">Cancelar</a>
+      </div>
+    </form>
+  </body>
+</html>

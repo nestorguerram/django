@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Equipos del cliente</title>
+    <style>
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        margin: 24px;
+      }
+      h1 {
+        margin-bottom: 12px;
+      }
+      ul {
+        padding-left: 16px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      a {
+        text-decoration: none;
+        color: purple;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .empty {
+        color: #777;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Equipos del cliente</h1>
+    <ul>
+      {% for e in equipos %}
+      <li>
+        <a href="{% url 'detalle_equipo' e.id %}">
+          {{ e.modelo }} — {{ e.numero_serie }} ({{ e.ciudad }},
+          {{e.direccion}})
+        </a>
+      </li>
+      {% empty %}
+      <li class="empty">No hay equipos cargados.</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>

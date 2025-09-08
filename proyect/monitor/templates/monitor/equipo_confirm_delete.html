@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Eliminar equipo</title>
+    <style>
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        margin: 24px;
+        max-width: 720px;
+      }
+      .box {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .danger {
+        color: #a30000;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      button,
+      .btn {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        background: #f6f6f6;
+        cursor: pointer;
+      }
+      a.btn {
+        text-decoration: none;
+        line-height: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="danger">Eliminar equipo</h1>
+    <div class="box">
+      <p>
+        ¿Seguro que deseas eliminar el equipo
+        <strong>{{ equipo.modelo }}</strong> ({{ equipo.numero_serie }})?
+      </p>
+      <p>Ubicación: {{ equipo.ciudad }}, {{ equipo.direccion }}</p>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="actions">
+          <button type="submit">Sí, eliminar</button>
+          <a class="btn" href="{% url 'equipo_list' %}">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
